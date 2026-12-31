@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MazePrint — Offline Printable Maze Generator</title>
+<meta name="description" content="Generate printable mazes offline in your browser: Kids, Easy, Medium and Hard sizes, 1, 2 or 4 mazes per page, optional solution pages, on Letter or A4. Same seed code rebuilds the same set. No account. USD 6.99 one-time purchase.">
+<link rel="icon" href="./assets/icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#1e3a5f">
+<link rel="stylesheet" href="./styles.css">
+<style id="pageRule">@page { size: Letter portrait; margin: 0; }</style>
+</head>
+<body>
+<main class="app">
+  <header class="topbar no-print">
+    <div>
+      <h1>MazePrint</h1>
+      <p class="tagline">Pick a size, generate a set, print the puzzles — solutions on their own pages if you want them. Offline in your browser.</p>
+    </div>
+    <p class="price">USD 6.99 one-time purchase (Microsoft Store) · No subscription</p>
+  </header>
+  <div class="layout">
+    <section class="panel controls no-print" aria-labelledby="setupHeading">
+      <h2 id="setupHeading">1 · Set up the mazes</h2>
+      <label class="field" for="titleInput">Heading
+        <input id="titleInput" type="text" maxlength="40" value="Maze Puzzles">
+      </label>
+      <div class="meta-grid">
+        <label class="field" for="presetSelect">Size
+          <select id="presetSelect">
+            <option value="kids">Kids 10 × 14</option>
+            <option value="easy" selected>Easy 15 × 21</option>
+            <option value="medium">Medium 20 × 28</option>
+            <option value="hard">Hard 28 × 38</option>
+          </select>
+        </label>
+        <label class="field" for="countSelect">Mazes in set
+          <select id="countSelect">
+            <option value="1">1 maze</option>
+            <option value="2">2 mazes</option>
+            <option value="4" selected>4 mazes</option>
+            <option value="6">6 mazes</option>
+            <option value="8">8 mazes</option>
+          </select>
+        </label>
+      </div>
+      <label class="field" for="seedInput">Seed code (same seed rebuilds the same set)
+        <input id="seedInput" type="text" maxlength="24" value="maze-1">
+      </label>
+      <div class="row"><button id="newSeedBtn" type="button">New seed</button></div>
+      <label class="field check" for="solutionsCheck">
+        <input id="solutionsCheck" type="checkbox" checked> Solution pages after the puzzles
+      </label>
+      <p id="formError" class="error" hidden></p>
+      <p id="sheetInfo" class="hint"></p>
+      <p class="hint">Every maze has exactly one route from the top-left entrance to the bottom-right exit. Nothing is uploaded or saved; reloading starts again.</p>
+    </section>
+    <section class="panel preview-panel" aria-labelledby="printHeading">
+      <div class="no-print">
+        <h2 id="printHeading">2 · Print</h2>
+        <div class="meta-grid">
+          <label class="field" for="paperSelect">Paper
+            <select id="paperSelect">
+              <option value="Letter" selected>US Letter</option>
+              <option value="A4">A4</option>
+            </select>
+          </label>
+          <label class="field" for="orientationSelect">Orientation
+            <select id="orientationSelect">
+              <option value="portrait" selected>Portrait</option>
+              <option value="landscape">Landscape</option>
+            </select>
+          </label>
+          <label class="field" for="perPageSelect">Mazes per page
+            <select id="perPageSelect">
+              <option value="1">1 per page</option>
+              <option value="2" selected>2 per page</option>
+              <option value="4">4 per page</option>
+            </select>
+          </label>
+          <label class="field" for="themeSelect">Accent colour
+            <select id="themeSelect">
+              <option value="classic" selected>Classic Navy</option>
+              <option value="forest">Forest Green</option>
+              <option value="plum">Plum</option>
+              <option value="rust">Rust</option>
+            </select>
+          </label>
+        </div>
+        <div class="row"><button id="printBtn" type="button">Print / Save as PDF</button></div>
+        <p class="hint">Print at 100%. Entrance is the gap at the top-left, exit the gap at the bottom-right. The preview below is exactly what prints.</p>
+      </div>
+      <div id="sheet" class="sheet" data-theme="classic" data-orientation="portrait" data-paper="Letter"></div>
+      <p class="hint no-print">Preview below is exactly what prints.</p>
+    </section>
+  </div>
+</main>
+<script src="./app.js"></script>
+</body>
+</html>

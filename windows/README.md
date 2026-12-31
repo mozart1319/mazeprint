@@ -1,0 +1,1 @@
+This folder holds the WebView2 host and MSIX build script for Moza MazePrint. The manifest identity is anticipated as MozaCreator.MozaMazePrint and must be aligned to the actual reserved identity before building the submission MSIX at listing time. Build with .github/workflows/build-msix.yml (workflow_dispatch) on a Windows runner.
